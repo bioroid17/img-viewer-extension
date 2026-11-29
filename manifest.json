@@ -5,7 +5,7 @@
   "manifest_version": 3,
   "permissions": ["storage"],
   "icons": {
-    "128": "icons/generated-image-b63da44b2044.png"
+    "128": "icons/viewer-128.png"
   },
   "action": {
     "default_popup": "popup.html",
