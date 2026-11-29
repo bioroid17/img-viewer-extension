@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/popup.css" />
+    <title>웹 이미지 뷰어</title>
+  </head>
+  <body>
+    <h1>웹 이미지 뷰어</h1>
+    <label for="reading-direction">페이지 넘김 방향</label>
+    <select id="reading-direction" name="readingDirection" disabled>
+      <option value="ltr">왼쪽 → 오른쪽 (→ 다음)</option>
+      <option value="rtl">오른쪽 → 왼쪽 (← 다음)</option>
+    </select>
+    <label for="page-layout">이미지 보기</label>
+    <select id="page-layout" name="pageLayout" disabled>
+      <option value="single">한 장씩</option>
+      <option value="double">처음부터 두 장씩</option>
+      <option value="cover">첫 장만 한 장, 이후 두 장씩</option>
+    </select>
+    <p id="settings-status" role="status"></p>
+    <script src="js/popup.js"></script>
+  </body>
+</html>

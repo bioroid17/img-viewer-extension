@@ -1,0 +1,21 @@
+{
+  "name": "웹 이미지 뷰어",
+  "description": "웹 이미지 뷰어",
+  "version": "1.0",
+  "manifest_version": 3,
+  "permissions": ["storage"],
+  "icons": {
+    "128": "icons/generated-image-b63da44b2044.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "웹 이미지 뷰어"
+  },
+  "content_scripts": [
+    {
+      "js": ["js/arca.js"],
+      "css": ["css/viewer.css"],
+      "matches": ["https://arca.live/b/*/*"]
+    }
+  ]
+}
