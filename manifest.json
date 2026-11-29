@@ -1,7 +1,7 @@
 {
   "name": "웹 이미지 뷰어",
   "description": "웹 이미지 뷰어",
-  "version": "1.0",
+  "version": "1.0.0",
   "manifest_version": 3,
   "permissions": ["storage"],
   "icons": {
