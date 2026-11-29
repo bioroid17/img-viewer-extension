@@ -17,6 +17,7 @@ if (articleContent) {
   `;
 
   const page = viewer.querySelector(".web-img-viewer__page");
+  const closeButton = viewer.querySelector(".web-img-viewer__close");
   const body = viewer.querySelector(".web-img-viewer__body");
   const [firstImage, secondImage] = body.querySelectorAll("img");
   let images = [];
@@ -98,18 +99,26 @@ if (articleContent) {
     { capture: true },
   );
 
-  viewer
-    .querySelector(".web-img-viewer__close")
-    .addEventListener("click", () => {
-      viewer.close();
-    });
+  closeButton.addEventListener("click", () => {
+    viewer.close();
+  });
+
+  function turnPage(left) {
+    showImage(currentIndex + (left === rightToLeft ? visibleCount : -1));
+  }
+
+  viewer.addEventListener("click", (event) => {
+    if (closeButton.contains(event.target)) return;
+
+    const { left, width } = viewer.getBoundingClientRect();
+    turnPage(event.clientX < left + width / 2);
+  });
 
   viewer.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
 
     event.preventDefault();
     event.stopPropagation();
-    const nextKey = rightToLeft ? "ArrowLeft" : "ArrowRight";
-    showImage(currentIndex + (event.key === nextKey ? visibleCount : -1));
+    turnPage(event.key === "ArrowLeft");
   });
 }
