@@ -1,6 +1,7 @@
 ﻿const articleContent = document.querySelector(".article-content");
 
 if (articleContent) {
+  const imageSelector = "p img:not(.arca-emoticon)";
   const viewer = document.createElement("dialog");
   viewer.className = "web-img-viewer";
   viewer.setAttribute("aria-label", "이미지 뷰어");
@@ -25,14 +26,16 @@ if (articleContent) {
   let rightToLeft = false;
   let pageLayout = "single";
 
-  chrome.storage.local.get(["readingDirection", "pageLayout"])
+  chrome.storage.local
+    .get(["readingDirection", "pageLayout"])
     .then((settings) => applySettings(settings))
     .catch(() => {});
 
   chrome.storage.onChanged.addListener((changes, areaName) => {
     if (areaName !== "local") return;
     const settings = {};
-    if (changes.readingDirection) settings.readingDirection = changes.readingDirection.newValue;
+    if (changes.readingDirection)
+      settings.readingDirection = changes.readingDirection.newValue;
     if (changes.pageLayout) settings.pageLayout = changes.pageLayout.newValue;
     applySettings(settings);
   });
@@ -58,7 +61,9 @@ if (articleContent) {
 
     selectedIndex = index;
     const pairsStart = pageLayout === "cover" ? 1 : 0;
-    const paired = (pageLayout === "double" || pageLayout === "cover") && index >= pairsStart;
+    const paired =
+      (pageLayout === "double" || pageLayout === "cover") &&
+      index >= pairsStart;
     currentIndex = paired ? index - ((index - pairsStart) % 2) : index;
     const second = paired ? images[currentIndex + 1] : undefined;
     visibleCount = second ? 2 : 1;
@@ -67,7 +72,9 @@ if (articleContent) {
     secondImage.hidden = !second;
     if (second) setImage(secondImage, second);
     body.classList.toggle("web-img-viewer__body--paired", Boolean(second));
-    const range = second ? `${currentIndex + 1}–${currentIndex + 2}` : currentIndex + 1;
+    const range = second
+      ? `${currentIndex + 1}–${currentIndex + 2}`
+      : currentIndex + 1;
     page.textContent = `${range} / ${images.length}`;
   }
 
@@ -75,11 +82,14 @@ if (articleContent) {
     "click",
     (event) => {
       const original = event.target;
-      if (!(original instanceof HTMLImageElement) || !original.matches("p img"))
+      if (
+        !(original instanceof HTMLImageElement) ||
+        !original.matches(imageSelector)
+      )
         return;
 
       event.preventDefault();
-      images = Array.from(articleContent.querySelectorAll("p img"));
+      images = Array.from(articleContent.querySelectorAll(imageSelector));
       showImage(images.indexOf(original));
 
       if (!viewer.isConnected) document.body.append(viewer);
